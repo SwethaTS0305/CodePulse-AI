@@ -1,0 +1,3 @@
+import os as operating
+operating = 1
+print(operating)

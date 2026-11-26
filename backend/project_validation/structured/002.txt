@@ -1,0 +1,3 @@
+import math
+math = 1
+print(math)

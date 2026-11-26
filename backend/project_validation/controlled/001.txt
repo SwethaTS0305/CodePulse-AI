@@ -1,0 +1,7 @@
+import os
+# TODO review task
+# FIXME review task
+try:
+    value = 1
+except:
+    pass

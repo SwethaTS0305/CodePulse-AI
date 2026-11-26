@@ -1,0 +1,198 @@
+{
+  "version": "project-fixtures-v1",
+  "generated_at": "2026-10-25T16:27:51.894047+00:00",
+  "permission": "Only these authored Stage 7 fixtures are authorized. No real project is approved or scanned.",
+  "real_projects_validated": 0,
+  "dataset_sha256": "ba3f497c7a10391407e8e18849ad341ed8e39fff821be58c6249df8890993ea7",
+  "analyzer_sha256": "7883b82dff404827ae3b3850fcc85773f81cdd89ae1ef4a56d59a3d7c4c2ae9e",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows"
+  },
+  "timing": "One measured scan per project; source reads, parsing and observer included; setup and hash checks excluded. No throughput claim.",
+  "limitations": [
+    "Authored synthetic project fixtures only, not real-project evidence or a representative sample.",
+    "Labels follow manual static review, not runtime correctness tests. No statistical generalization.",
+    "Excluded directories are omitted, not recorded as skipped files by the analyzer.",
+    "Native Windows junction behavior is not newly exercised by this procedure."
+  ],
+  "projects": [
+    {
+      "id": "controlled",
+      "category": "known issues",
+      "description": "Small two-file project with syntax, import, exception and maintenance-marker cases.",
+      "review": "Expectations manually reviewed from fixture definitions, independently of analyzer output. Syntax is a confirmed static defect; heuristic imports/handlers require review; markers are observations. Dynamic globals lookup is intentional use; overwritten import is unused under the declared Stage 6 policy.",
+      "files_examined": [
+        "broken.py",
+        "checks.py"
+      ],
+      "summary": {
+        "python_files_scanned": 2,
+        "total_lines_scanned": 8,
+        "issues_detected": 5,
+        "severity": {
+          "error": 1,
+          "warning": 2,
+          "info": 2
+        },
+        "skipped_files": 0,
+        "partial": false
+      },
+      "findings_by_rule": {
+        "syntax_error": 1,
+        "todo": 1,
+        "fixme": 1,
+        "unused_import": 1,
+        "bare_except": 1
+      },
+      "observations": [
+        {
+          "file": "broken.py",
+          "rule": "syntax_error",
+          "line": 1,
+          "classification": "confirmed defect",
+          "certainty": "confirmed"
+        },
+        {
+          "file": "checks.py",
+          "rule": "bare_except",
+          "line": 6,
+          "classification": "potential issue",
+          "certainty": "heuristic"
+        },
+        {
+          "file": "checks.py",
+          "rule": "fixme",
+          "line": 3,
+          "classification": "maintenance observation",
+          "certainty": "observation"
+        },
+        {
+          "file": "checks.py",
+          "rule": "todo",
+          "line": 2,
+          "classification": "maintenance observation",
+          "certainty": "observation"
+        },
+        {
+          "file": "checks.py",
+          "rule": "unused_import",
+          "line": 1,
+          "classification": "potential issue",
+          "certainty": "heuristic"
+        }
+      ],
+      "missed_expectations": [],
+      "skipped_files": [],
+      "warnings": [],
+      "execution_seconds": 0.004252099999575876,
+      "source_files_unchanged": true,
+      "limitations": [
+        "Unused imports use symbol-table scopes with conservative annotation/export handling; dynamic uses and rebinding can still cause missed findings or false positives.",
+        "No project code is executed or changed. Only .py files are checked.",
+        "Limits: 500 files, 512 KiB/file, 10 MiB source, 20,000 directory entries, 2,000 findings."
+      ],
+      "excluded_fixture_files": []
+    },
+    {
+      "id": "clean",
+      "category": "clean",
+      "description": "Two valid modules using imports and typed functions; no obvious supported-rule issues.",
+      "review": "Expectations manually reviewed from fixture definitions, independently of analyzer output. Syntax is a confirmed static defect; heuristic imports/handlers require review; markers are observations. Dynamic globals lookup is intentional use; overwritten import is unused under the declared Stage 6 policy.",
+      "files_examined": [
+        "app.py",
+        "package/helpers.py"
+      ],
+      "summary": {
+        "python_files_scanned": 2,
+        "total_lines_scanned": 6,
+        "issues_detected": 0,
+        "severity": {
+          "error": 0,
+          "warning": 0,
+          "info": 0
+        },
+        "skipped_files": 0,
+        "partial": false
+      },
+      "findings_by_rule": {},
+      "observations": [],
+      "missed_expectations": [],
+      "skipped_files": [],
+      "warnings": [],
+      "execution_seconds": 0.004263799999534967,
+      "source_files_unchanged": true,
+      "limitations": [
+        "Unused imports use symbol-table scopes with conservative annotation/export handling; dynamic uses and rebinding can still cause missed findings or false positives.",
+        "No project code is executed or changed. Only .py files are checked.",
+        "Limits: 500 files, 512 KiB/file, 10 MiB source, 20,000 directory entries, 2,000 findings."
+      ],
+      "excluded_fixture_files": []
+    },
+    {
+      "id": "structured",
+      "category": "complex structure",
+      "description": "Nested package, spaces, exports, dynamic access, rebinding, excluded directories and an oversized file.",
+      "review": "Expectations manually reviewed from fixture definitions, independently of analyzer output. Syntax is a confirmed static defect; heuristic imports/handlers require review; markers are observations. Dynamic globals lookup is intentional use; overwritten import is unused under the declared Stage 6 policy.",
+      "files_examined": [
+        "src/pkg/__init__.py",
+        "src/pkg/worker.py",
+        "tests/test static.py",
+        "tools/rebound.py"
+      ],
+      "summary": {
+        "python_files_scanned": 4,
+        "total_lines_scanned": 10,
+        "issues_detected": 1,
+        "severity": {
+          "error": 0,
+          "warning": 1,
+          "info": 0
+        },
+        "skipped_files": 1,
+        "partial": true
+      },
+      "findings_by_rule": {
+        "unused_import": 1
+      },
+      "observations": [
+        {
+          "file": "src/pkg/worker.py",
+          "rule": "unused_import",
+          "line": 1,
+          "classification": "false positive",
+          "certainty": "heuristic"
+        }
+      ],
+      "missed_expectations": [
+        {
+          "file": "tools/rebound.py",
+          "rule": "unused_import",
+          "line": 1,
+          "classification": "potential issue"
+        }
+      ],
+      "skipped_files": [
+        {
+          "file": "generated/large.py",
+          "reason": "File exceeds 512 KiB."
+        }
+      ],
+      "warnings": [],
+      "execution_seconds": 0.00818130000061501,
+      "source_files_unchanged": true,
+      "limitations": [
+        "Unused imports use symbol-table scopes with conservative annotation/export handling; dynamic uses and rebinding can still cause missed findings or false positives.",
+        "No project code is executed or changed. Only .py files are checked.",
+        "Limits: 500 files, 512 KiB/file, 10 MiB source, 20,000 directory entries, 2,000 findings."
+      ],
+      "excluded_fixture_files": [
+        ".git/ignored.py",
+        ".venv/ignored.py",
+        "__pycache__/ignored.py",
+        "node_modules/ignored.py",
+        "venv/ignored.py"
+      ]
+    }
+  ]
+}

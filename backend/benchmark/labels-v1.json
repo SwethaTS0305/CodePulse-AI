@@ -1,0 +1,129 @@
+{
+  "version": "synthetic-v1",
+  "rules": [
+    "syntax_error",
+    "unused_import",
+    "todo",
+    "fixme",
+    "bare_except"
+  ],
+  "cases": [
+    {
+      "id": "syntax_positive",
+      "expected": [
+        {
+          "issue_type": "syntax_error",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "syntax_negative",
+      "expected": []
+    },
+    {
+      "id": "unused_positive",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "unused_module_use",
+      "expected": []
+    },
+    {
+      "id": "unused_function_use",
+      "expected": []
+    },
+    {
+      "id": "unused_sibling",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "unused_shadowing",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "unused_closure",
+      "expected": []
+    },
+    {
+      "id": "todo_positive",
+      "expected": [
+        {
+          "issue_type": "todo",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fixme_positive",
+      "expected": [
+        {
+          "issue_type": "fixme",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "markers_in_string",
+      "expected": []
+    },
+    {
+      "id": "bare_positive",
+      "expected": [
+        {
+          "issue_type": "bare_except",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "except_specific",
+      "expected": []
+    },
+    {
+      "id": "exported_import",
+      "expected": []
+    },
+    {
+      "id": "clean",
+      "expected": []
+    },
+    {
+      "id": "syntax_context",
+      "expected": [
+        {
+          "issue_type": "syntax_error",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "rebinding_known_limit",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "dynamic_known_limit",
+      "expected": []
+    }
+  ]
+}

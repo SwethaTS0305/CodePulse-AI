@@ -1,0 +1,5 @@
+def f():
+    import os
+    def g():
+        return os.name
+    return g

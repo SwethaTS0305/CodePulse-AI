@@ -1,0 +1,5 @@
+if True:
+    import os
+else:
+    import sys as os
+print(os.name)

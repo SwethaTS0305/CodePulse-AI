@@ -1,0 +1,2 @@
+import math
+value = globals()["math"].pi

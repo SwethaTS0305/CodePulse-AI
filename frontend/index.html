@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CodePulse AI</title>
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+  <script src="/static/js/auth.js" defer></script>
+  <script src="/static/js/dashboard.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="/"><span class="brand-icon">⌁</span><span>CodePulse<span class="brand-ai"> AI</span><small>YOUR CODE. IN FOCUS.</small></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+      <a class="active" href="#dashboard" aria-current="page"><span aria-hidden="true">▦</span> Dashboard</a>
+      <a href="#analysis"><span aria-hidden="true">⌘</span> Project Analysis</a>
+      <a href="#results"><span aria-hidden="true">◎</span> Results &amp; Recommendations</a>
+      <a href="#history"><span aria-hidden="true">◷</span> History &amp; Reports</a>
+      <a href="#settings"><span aria-hidden="true">⚙</span> Settings</a>
+    </nav>
+    <div class="sidebar-note"><span class="blue-dot"></span> A clearer view of your code<p>Your workspace for healthier projects and better decisions.</p><span class="pill">PREVIEW WORKSPACE</span></div>
+    <div class="profile"><span class="avatar">CP</span><div>Local workspace<small>CodePulse AI · Demo</small></div></div>
+  </aside>
+  <main id="dashboard">
+    <header class="topbar"><span>Workspace <span class="slash">/</span> <strong>Dashboard</strong></span><div class="session-controls"><span class="environment"><i></i> Local environment</span><button id="logout-button" class="button secondary" type="button">Log out</button></div></header>
+    <p id="logout-message" class="session-message" role="status" aria-live="polite"></p>
+    <div class="content">
+      <div class="page-heading"><div><p class="eyebrow">PROJECT OVERVIEW</p><h1>Good code starts with clarity.</h1><p>Keep a pulse on your projects, issues, and code health.</p></div><a class="button primary" href="#analysis"><span aria-hidden="true">＋</span> Analyze a project</a></div>
+      <div class="demo-banner"><span class="demo-icon">i</span><span><strong>You're exploring a demo workspace.</strong> The overview cards are sample data. Project Analysis and History &amp; Reports show real scan results.</span><span class="pill">DEMO DATA</span></div>
+      <section class="stats" aria-label="Demo project statistics">
+        <article class="stat"><div class="stat-top"><span>Projects Analyzed</span><span class="stat-icon">▧</span></div><strong>12</strong><p>Demo data <span>· Across sample projects</span></p></article>
+        <article class="stat"><div class="stat-top"><span>Issues Detected</span><span class="stat-icon amber">⚑</span></div><strong>48</strong><p>Demo data <span>· All severity levels</span></p></article>
+        <article class="stat"><div class="stat-top"><span>Critical Issues</span><span class="stat-icon red">!</span></div><strong>03</strong><p>Demo data <span>· Needs attention</span></p></article>
+        <article class="stat"><div class="stat-top"><span>Health Score</span><span class="stat-icon green">♡</span></div><strong>86<span class="out-of">/100</span></strong><p>Demo data <span>· Sample score</span></p></article>
+      </section>
+      <div class="panels">
+        <section class="panel analysis" id="analysis">
+          <div class="section-title"><span class="section-icon" aria-hidden="true">&#8984;</span><div><h2>Analyze Your Project</h2><p>Real, local Python analysis. No API keys.</p></div><span class="pill">LOCAL AST</span></div>
+          <form id="analysis-form">
+            <label for="project-path">Absolute project folder path</label>
+            <input id="project-path" name="project-path" placeholder="C:\Projects\my-python-project" maxlength="4096" aria-describedby="path-help" required>
+            <div class="preview-zone" id="path-help"><h3>Choose a folder on the server's computer</h3><p>Paste the full folder path from File Explorer. Your browser sends the path to the local backend; it cannot browse arbitrary folders itself. No upload is needed.<br>Only Python source is read. Code is never executed or repaired. Links and dependency folders are skipped.</p></div>
+            <div class="form-footer"><span>Read-only &middot; Free &middot; No source changes</span><button id="analyze-button" class="button primary" type="submit">Analyze project &rarr;</button></div>
+            <p id="analysis-message" class="message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="panel insights"><div class="section-title"><div><p class="eyebrow">A BETTER DEVELOPMENT RHYTHM</p><h2>Small fixes.<br>Stronger foundations.</h2></div><span class="insight-orbit" aria-hidden="true">⌁</span></div><p>Turn code quality into a habit, one project at a time.</p><ul><li><span>01</span><div><strong>Understand your code</strong><p>Get a clear picture of project health.</p></div></li><li><span>02</span><div><strong>Focus on what matters</strong><p>Prioritize the issues with the most impact.</p></div></li><li><span>03</span><div><strong>Build with confidence</strong><p>Follow practical recommendations.</p></div></li></ul><div class="coming-soon">Your scan recommendations will appear in the results below.</div></section>
+      </div>
+      <section class="panel analysis-results" id="results" aria-labelledby="results-title">
+        <div class="section-title"><div><h2 id="results-title">Results &amp; Recommendations</h2><p id="results-description">Analyze a project to see real findings here. No scan has run in this browser session.</p></div><span class="pill">REAL RESULTS</span></div>
+        <section class="ollama-controls" aria-labelledby="assistant-title" data-state="checking">
+          <div class="assistant-header">
+            <div class="assistant-identity">
+              <span class="assistant-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/><path d="m20 2 .6 1.4L22 4l-1.4.6L20 6l-.6-1.4L18 4l1.4-.6L20 2Z"/></svg></span>
+              <div><h3 id="assistant-title">AI Fix Assistant</h3><span class="assistant-provider">Ollama <span aria-hidden="true">&middot;</span> Local AI</span></div>
+            </div>
+            <span id="ollama-status" class="assistant-connection" role="status" aria-live="polite">Checking connection</span>
+          </div>
+          <div class="assistant-toolbar">
+            <div class="assistant-model-field"><label for="ollama-model">Model</label><select id="ollama-model" aria-describedby="assistant-hint" disabled><option value="">No model available</option></select></div>
+            <button class="button assistant-refresh" id="refresh-ollama" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a6.5 6.5 0 0 0-11-2L2.5 7.5M2.5 3v4.5H7M4 13a6.5 6.5 0 0 0 11 2l2.5-2.5M13 12.5h4.5V17"/></svg><span id="refresh-models-label">Refresh models</span></button>
+          </div>
+          <p id="assistant-hint" class="assistant-hint">Choose a model, then select &ldquo;Suggest a fix&rdquo; on a finding.</p>
+          <div class="assistant-footer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 1.5 13 3v4.5c0 3-5 6-5 6s-5-3-5-6V3l5-1.5Z"/><path d="m5.5 7.5 1.7 1.7 3.3-3.4"/></svg>Only finding details are shared. Your files stay unchanged.</div>
+        </section>
+        <section id="ai-suggestion" class="ai-suggestion" hidden aria-labelledby="ai-title"><h3 id="ai-title">Suggested fix</h3><p id="ai-status" role="status" aria-live="polite"></p><div id="ai-content"></div></section>
+         <div id="report-controls" class="report-controls" hidden>
+  <span>Download saved scan</span>
+  <button id="download-pdf" class="button secondary" type="button">Static Analysis PDF</button>
+  <button id="download-ai-pdf" class="button secondary" type="button">AI-Generated Improvement PDF</button>
+</div>
+        <p id="report-status" class="message" role="status" aria-live="polite"></p>
+        <div id="live-results" hidden>
+          <div id="scan-summary" class="scan-summary"></div>
+          <p id="scan-warning" class="message" role="status"></p>
+
+<section class="chart-grid" aria-label="Scan analytics">
+  <div class="chart-card">
+    <h3>Severity Analysis</h3>
+    <p>Distribution of detected issues by severity.</p>
+    <div id="severity-chart" class="severity-chart" role="img" aria-label="Severity analysis chart"></div>
+  </div>
+
+  <div class="chart-card">
+    <h3>Rule-wise Analysis</h3>
+    <p>Number of findings detected by each analysis rule.</p>
+    <div id="rule-chart" class="rule-chart" role="img" aria-label="Rule-wise analysis chart"></div>
+  </div>
+</section>
+
+<div id="risk-summary" class="risk-panel" hidden></div>
+          <div id="review-summary" class="review-summary" aria-live="polite">
+  <p>Finding review status</p>
+  <div class="review-counts">
+    <span>Total: <strong id="review-total">0</strong></span>
+    <span>Unreviewed: <strong id="review-unreviewed">0</strong></span>
+    <span>Reviewed: <strong id="review-reviewed">0</strong></span>
+    <span>Fixed: <strong id="review-fixed">0</strong></span>
+    <span>Accepted: <strong id="review-accepted">0</strong></span>
+  </div>
+  <p class="review-note">
+    <p id="review-message" class="review-message" role="status" aria-live="polite"></p>
+    Fixed is a manu<div id="report-controls" class="report-controls"al review label only. CodePulse AI does not modify your source files.
+  </p>
+</div>
+  <div class="filter-search">
+    <label for="finding-search">Search findings</label>
+    <input
+      type="search"
+      id="finding-search"
+      placeholder="Search filename or issue name..."
+    >
+  </div>
+
+  <div class="filter-control">
+    <label for="severity-filter">Severity</label>
+    <select id="severity-filter">
+      <option value="all">All severities</option>
+      <option value="error">Error</option>
+      <option value="warning">Warning</option>
+      <option value="info">Info</option>
+    </select>
+  </div>
+
+  <div class="filter-control">
+    <label for="issue-type-filter">Issue type</label>
+    <select id="issue-type-filter">
+      <option value="all">All issue types</option>
+    </select>
+  </div>
+
+  <div class="filter-control">
+    <label for="finding-sort">Sort by severity</label>
+    <select id="finding-sort">
+      <option value="high">Highest first</option>
+      <option value="low">Lowest first</option>
+    </select>
+  </div>
+
+  <p id="finding-count" class="finding-count" aria-live="polite">
+    No findings loaded.
+  </p>
+</div>
+
+          <div class="table-scroll">
+  <table class="findings-table">
+    <caption class="sr-only">Local static analysis findings</caption>
+    <thead>
+      <tr>
+        <th>FILE / LINE</th>
+        <th>SEVERITY</th>
+        <th>TYPE / CERTAINTY</th>
+        <th>HEURISTIC RISK</th>
+        <th>EXPLANATION / AI HELP</th>
+        <th>REVIEW STATUS</th>
+      </tr>
+    </thead>
+    <tbody id="findings-body"></tbody>
+  </table>
+</div>
+          <h3>Recommended next steps</h3><ul id="recommendations"></ul>
+          <details><summary>Scan coverage and limitations</summary><ul id="scan-details"></ul></details>
+        </div>
+      </section>
+      <section class="panel activity" id="history" aria-labelledby="history-title">
+        <div class="section-title"><div><h2 id="history-title">History &amp; Reports</h2><p>Saved local scans. Open a scan to review findings or download a report.</p></div><div class="history-actions"><button id="refresh-history" class="button secondary" type="button">Refresh history</button><button id="clear-history" class="button danger" type="button" disabled>Clear all history</button></div></div>
+        <p id="saved-history-totals" class="message" aria-live="polite">Saved-history totals loading...</p>
+        <p id="deletion-message" class="message" role="status" aria-live="polite"></p>
+        <p id="history-message" class="history-message" role="status" aria-live="polite">Loading saved scans...</p>
+        <div class="table-scroll"><table class="history-table"><caption class="sr-only">Saved scan history</caption><thead><tr><th>PROJECT</th><th>SCAN DATE / TIME</th><th>FILES</th><th>FINDINGS</th><th>COVERAGE</th><th>ACTION</th></tr></thead><tbody id="history-body"></tbody></table></div>
+        <div class="table-footer history-pagination"><span id="history-range">No scans loaded</span><div><button id="history-previous" class="button secondary" type="button" disabled>Previous</button><button id="history-next" class="button secondary" type="button" disabled>Next</button></div></div>
+      </section>
+      <section class="panel evaluation-panel" id="evaluation" aria-labelledby="evaluation-title"><div class="section-title"><div><h2 id="evaluation-title">Included fixture evaluation</h2><p>Measures the packaged synthetic examples, not all Python projects.</p></div><button id="run-evaluation" class="button secondary" type="button">Run included benchmark</button></div><p id="evaluation-status" role="status" aria-live="polite">Not run in this browser session.</p><div id="evaluation-results" hidden></div></section>
+      <section class="settings-note" id="settings"><strong>Workspace settings</strong><span>Local preview · Settings are not configurable yet. Scan history is saved locally.</span></section>
+      <footer>CodePulse AI <span>Built for a healthier codebase.</span><span class="footer-right">Dashboard preview · Demo overview / Local history</span></footer>
+    </div>
+  </main>
+  <dialog id="delete-history-dialog" aria-labelledby="delete-history-title" aria-describedby="delete-history-description">
+    <form id="delete-history-form">
+      <h2 id="delete-history-title">Delete saved history?</h2>
+      <p id="delete-history-description"></p>
+      <p>This permanently removes saved results and associated AI suggestions. Source files, user accounts and downloaded reports are not deleted.</p>
+      <div id="clear-history-confirmation" hidden><label for="delete-confirmation">Type DELETE ALL HISTORY to confirm</label><input id="delete-confirmation" autocomplete="off" spellcheck="false"></div>
+      <div class="history-actions"><button id="cancel-history-delete" class="button secondary" type="button" autofocus>Cancel</button><button id="confirm-history-delete" class="button danger" type="submit">Delete</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

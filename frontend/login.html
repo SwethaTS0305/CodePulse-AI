@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in | CodePulse AI</title>
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+  <link rel="stylesheet" href="/static/css/login.css">
+  <script src="/static/js/login.js" defer></script>
+</head>
+<body class="login-page">
+  <div class="login-layout">
+    <section class="login-intro" aria-label="CodePulse AI introduction">
+      <a class="brand" href="/login"><span class="brand-icon" aria-hidden="true">CP</span><span>CodePulse<span class="brand-ai"> AI</span><small>YOUR CODE. IN FOCUS.</small></span></a>
+      <p class="eyebrow">YOUR LOCAL WORKSPACE</p>
+      <h1>A clearer view.<br>A healthier codebase.</h1>
+      <p>Review Python findings, revisit scan history, and explore local fix suggestions in one workspace.</p>
+      <span class="login-local">Local account &middot; No cloud sign-in</span>
+    </section>
+    <section class="login-card" aria-labelledby="login-title">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h2 id="login-title">Sign in to CodePulse AI</h2>
+      <p class="login-subtitle">Use your local owner account to continue.</p>
+      <form id="login-form">
+        <label for="login-identifier">Username or email</label>
+        <input id="login-identifier" name="username" type="text" autocomplete="username" maxlength="254" required autofocus>
+        <label for="login-password">Password</label>
+        <div class="password-field"><input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="1024" required><button id="toggle-password" type="button" aria-controls="login-password" aria-pressed="false" aria-label="Show password">Show</button></div>
+        <button id="login-submit" class="button primary" type="submit" disabled>Sign in</button>
+        <p id="login-message" class="message" role="status" aria-live="polite">Checking local account setup...</p>
+      </form>
+      <p class="login-help">First visit or forgotten password? Use the local setup or recovery command described in README.md. Account registration is not available on this page.</p>
+    </section>
+  </div>
+</body>
+</html>

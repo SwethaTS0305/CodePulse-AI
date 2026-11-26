@@ -1,0 +1,4 @@
+fastapi
+uvicorn[standard]
+reportlab
+argon2-cffi

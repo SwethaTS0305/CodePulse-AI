@@ -1,0 +1,88 @@
+
+
+{
+  "version": "project-fixtures-v1",
+  "permission": "Only these authored Stage 7 fixtures are authorized. No real project is approved or scanned.",
+  "projects": [
+    {
+      "id": "controlled",
+      "category": "known issues",
+      "description": "Small two-file project with syntax, import, exception and maintenance-marker cases.",
+      "expected": [
+        [
+          "broken.py",
+          "syntax_error",
+          1,
+          "confirmed defect"
+        ],
+        [
+          "checks.py",
+          "unused_import",
+          1,
+          "potential issue"
+        ],
+        [
+          "checks.py",
+          "todo",
+          2,
+          "maintenance observation"
+        ],
+        [
+          "checks.py",
+          "fixme",
+          3,
+          "maintenance observation"
+        ],
+        [
+          "checks.py",
+          "bare_except",
+          6,
+          "potential issue"
+        ]
+      ],
+      "files": [
+        "broken.py",
+        "checks.py"
+      ],
+      "review": "Expectations manually reviewed from fixture definitions, independently of analyzer output. Syntax is a confirmed static defect; heuristic imports/handlers require review; markers are observations. Dynamic globals lookup is intentional use; overwritten import is unused under the declared Stage 6 policy."
+    },
+    {
+      "id": "clean",
+      "category": "clean",
+      "description": "Two valid modules using imports and typed functions; no obvious supported-rule issues.",
+      "expected": [],
+      "files": [
+        "app.py",
+        "package/helpers.py"
+      ],
+      "review": "Expectations manually reviewed from fixture definitions, independently of analyzer output. Syntax is a confirmed static defect; heuristic imports/handlers require review; markers are observations. Dynamic globals lookup is intentional use; overwritten import is unused under the declared Stage 6 policy."
+    },
+    {
+      "id": "structured",
+      "category": "complex structure",
+      "description": "Nested package, spaces, exports, dynamic access, rebinding, excluded directories and an oversized file.",
+      "oversized": "generated/large.py",
+      "expected": [
+        [
+          "tools/rebound.py",
+          "unused_import",
+          1,
+          "potential issue"
+        ]
+      ],
+      "files": [
+        "src/pkg/__init__.py",
+        "src/pkg/worker.py",
+        "tools/rebound.py",
+        "tests/test static.py",
+        "notes.txt",
+        ".git/ignored.py",
+        ".venv/ignored.py",
+        "venv/ignored.py",
+        "node_modules/ignored.py",
+        "__pycache__/ignored.py"
+      ],
+      "review": "Expectations manually reviewed from fixture definitions, independently of analyzer output. Syntax is a confirmed static defect; heuristic imports/handlers require review; markers are observations. Dynamic globals lookup is intentional use; overwritten import is unused under the declared Stage 6 policy."
+    }
+  ]
+}

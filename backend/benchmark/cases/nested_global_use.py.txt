@@ -1,0 +1,5 @@
+import os
+def outer():
+    def inner():
+        return os.name
+    return inner

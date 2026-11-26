@@ -1,0 +1,618 @@
+{
+  "version": "synthetic-v2",
+  "rules": [
+    "syntax_error",
+    "unused_import",
+    "todo",
+    "fixme",
+    "bare_except"
+  ],
+  "cases": [
+    {
+      "id": "syntax_positive",
+      "expected": [
+        {
+          "issue_type": "syntax_error",
+          "line": 1,
+          "reason": "The function parameter list contains an invalid colon."
+        }
+      ],
+      "rationale": "The function parameter list contains an invalid colon.",
+      "rule_reasons": {
+        "syntax_error": "The function parameter list contains an invalid colon.",
+        "unused_import": "The function parameter list contains an invalid colon. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "syntax_negative",
+      "expected": [],
+      "rationale": "A valid function with no imports or marker comments.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "A valid function with no imports or marker comments. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "unused_positive",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 1,
+          "reason": "The os binding is never used."
+        }
+      ],
+      "rationale": "The os binding is never used.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The os binding is never used.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "unused_module_use",
+      "expected": [],
+      "rationale": "The module-level os binding is used by an attribute load.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The module-level os binding is used by an attribute load. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "unused_function_use",
+      "expected": [],
+      "rationale": "A nested function references the module-level import.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "A nested function references the module-level import. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "unused_sibling",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 2,
+          "reason": "The import in f is unused; an independent import in g is used."
+        }
+      ],
+      "rationale": "The import in f is unused; an independent import in g is used.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The import in f is unused; an independent import in g is used.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "unused_shadowing",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 1,
+          "reason": "The function parameter shadows the unused module import."
+        }
+      ],
+      "rationale": "The function parameter shadows the unused module import.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The function parameter shadows the unused module import.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "unused_closure",
+      "expected": [],
+      "rationale": "A closure references the import from its enclosing function.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "A closure references the import from its enclosing function. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "todo_positive",
+      "expected": [
+        {
+          "issue_type": "todo",
+          "line": 1,
+          "reason": "A standalone TODO marker is present in a real comment."
+        }
+      ],
+      "rationale": "A standalone TODO marker is present in a real comment.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "A standalone TODO marker is present in a real comment. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "A standalone TODO marker is present in a real comment.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "fixme_positive",
+      "expected": [
+        {
+          "issue_type": "fixme",
+          "line": 1,
+          "reason": "A standalone FIXME marker is present in a real comment."
+        }
+      ],
+      "rationale": "A standalone FIXME marker is present in a real comment.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "A standalone FIXME marker is present in a real comment. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "A standalone FIXME marker is present in a real comment.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "markers_in_string",
+      "expected": [],
+      "rationale": "TODO and FIXME occur inside a string, not comments.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "TODO and FIXME occur inside a string, not comments. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "bare_positive",
+      "expected": [
+        {
+          "issue_type": "bare_except",
+          "line": 3,
+          "reason": "The handler has no exception type."
+        }
+      ],
+      "rationale": "The handler has no exception type.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The handler has no exception type. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "The handler has no exception type."
+      }
+    },
+    {
+      "id": "except_specific",
+      "expected": [],
+      "rationale": "The handler specifies ValueError; it is not bare.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The handler specifies ValueError; it is not bare. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "exported_import",
+      "expected": [],
+      "rationale": "The json binding is deliberately exported through __all__.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The json binding is deliberately exported through __all__. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "clean",
+      "expected": [],
+      "rationale": "An assignment with no supported-rule positives.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "An assignment with no supported-rule positives. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "syntax_context",
+      "expected": [
+        {
+          "issue_type": "syntax_error",
+          "line": 1,
+          "reason": "A top-level return is rejected by compilation of the AST."
+        }
+      ],
+      "rationale": "A top-level return is rejected by compilation of the AST.",
+      "rule_reasons": {
+        "syntax_error": "A top-level return is rejected by compilation of the AST.",
+        "unused_import": "A top-level return is rejected by compilation of the AST. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "rebinding_known_limit",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 1,
+          "reason": "The os import is overwritten before its only name use. The imported binding is unused; symbol-table name matching misses this."
+        }
+      ],
+      "rationale": "The os import is overwritten before its only name use. The imported binding is unused; symbol-table name matching misses this.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The os import is overwritten before its only name use. The imported binding is unused; symbol-table name matching misses this.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "dynamic_known_limit",
+      "expected": [],
+      "rationale": "globals()[\"os\"] intentionally uses the imported module. The name has no ordinary AST Name load; dynamic access is a documented ambiguity.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "globals()[\"os\"] intentionally uses the imported module. The name has no ordinary AST Name load; dynamic access is a documented ambiguity. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "alias_unused",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 1,
+          "reason": "The alias operating has no use."
+        }
+      ],
+      "rationale": "The alias operating has no use.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The alias operating has no use.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "from_unused",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 1,
+          "reason": "The imported sqrt binding has no use."
+        }
+      ],
+      "rationale": "The imported sqrt binding has no use.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The imported sqrt binding has no use.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "local_from_unused",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 2,
+          "reason": "A function-local from-import is unused."
+        }
+      ],
+      "rationale": "A function-local from-import is unused.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "A function-local from-import is unused.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "incidental_string",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 1,
+          "reason": "The substring os in most is unrelated to the unused os binding."
+        }
+      ],
+      "rationale": "The substring os in most is unrelated to the unused os binding.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The substring os in most is unrelated to the unused os binding.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "alias_rebinding_regression",
+      "expected": [
+        {
+          "issue_type": "unused_import",
+          "line": 1,
+          "reason": "The alias is overwritten before use; this is a rebinding regression positive."
+        }
+      ],
+      "rationale": "The alias is overwritten before use; this is a rebinding regression positive.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The alias is overwritten before use; this is a rebinding regression positive.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "todo_inline",
+      "expected": [
+        {
+          "issue_type": "todo",
+          "line": 1,
+          "reason": "A lowercase standalone TODO marker is in an inline comment."
+        }
+      ],
+      "rationale": "A lowercase standalone TODO marker is in an inline comment.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "A lowercase standalone TODO marker is in an inline comment. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "A lowercase standalone TODO marker is in an inline comment.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "fixme_inline",
+      "expected": [
+        {
+          "issue_type": "fixme",
+          "line": 1,
+          "reason": "A mixed-case standalone FIXME marker is in an inline comment."
+        }
+      ],
+      "rationale": "A mixed-case standalone FIXME marker is in an inline comment.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "A mixed-case standalone FIXME marker is in an inline comment. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "A mixed-case standalone FIXME marker is in an inline comment.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "mixed_comment",
+      "expected": [
+        {
+          "issue_type": "todo",
+          "line": 1,
+          "reason": "Two distinct supported comment markers share one line."
+        },
+        {
+          "issue_type": "fixme",
+          "line": 1,
+          "reason": "Two distinct supported comment markers share one line."
+        }
+      ],
+      "rationale": "Two distinct supported comment markers share one line.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "Two distinct supported comment markers share one line. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "Two distinct supported comment markers share one line.",
+        "fixme": "Two distinct supported comment markers share one line.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "bare_nested",
+      "expected": [
+        {
+          "issue_type": "bare_except",
+          "line": 4,
+          "reason": "A function contains a bare exception handler."
+        }
+      ],
+      "rationale": "A function contains a bare exception handler.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "A function contains a bare exception handler. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "A function contains a bare exception handler."
+      }
+    },
+    {
+      "id": "syntax_indentation",
+      "expected": [
+        {
+          "issue_type": "syntax_error",
+          "line": 2,
+          "reason": "The suite lacks required indentation."
+        }
+      ],
+      "rationale": "The suite lacks required indentation.",
+      "rule_reasons": {
+        "syntax_error": "The suite lacks required indentation.",
+        "unused_import": "The suite lacks required indentation. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "syntax_missing_colon",
+      "expected": [
+        {
+          "issue_type": "syntax_error",
+          "line": 1,
+          "reason": "The if statement lacks a required colon."
+        }
+      ],
+      "rationale": "The if statement lacks a required colon.",
+      "rule_reasons": {
+        "syntax_error": "The if statement lacks a required colon.",
+        "unused_import": "The if statement lacks a required colon. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "alias_used",
+      "expected": [],
+      "rationale": "The alias is used by an attribute reference.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The alias is used by an attribute reference. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "from_used",
+      "expected": [],
+      "rationale": "The imported function is used. Code is parsed, never executed.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "The imported function is used. Code is parsed, never executed. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "string_annotation",
+      "expected": [],
+      "rationale": "Path is a deliberate annotation-only import under the documented policy.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "Path is a deliberate annotation-only import under the documented policy. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "wildcard_borderline",
+      "expected": [],
+      "rationale": "Wildcard members cannot be individually classified by this detector; no unused-import label is assigned.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "Wildcard members cannot be individually classified by this detector; no unused-import label is assigned. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "except_exception",
+      "expected": [],
+      "rationale": "Exception is explicit even though broad; the supported rule detects only bare handlers.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "Exception is explicit even though broad; the supported rule detects only bare handlers. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "markers_docstring",
+      "expected": [],
+      "rationale": "Docstring text is not a comment token under the marker policy.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "Docstring text is not a comment token under the marker policy. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "marker_substrings",
+      "expected": [],
+      "rationale": "Marker substrings without word boundaries are negative.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "Marker substrings without word boundaries are negative. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "nested_global_use",
+      "expected": [],
+      "rationale": "A deeply nested function references the module import.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "A deeply nested function references the module import. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "conditional_alias_borderline",
+      "expected": [],
+      "rationale": "Conditional imports intentionally share an alias. Reachability/dead-branch analysis is outside the supported labeling policy.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "Conditional imports intentionally share an alias. Reachability/dead-branch analysis is outside the supported labeling policy. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "dynamic_math_regression",
+      "expected": [],
+      "rationale": "Dynamic dictionary access intentionally uses math; a regression negative for the known false positive.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "Dynamic dictionary access intentionally uses math; a regression negative for the known false positive. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    },
+    {
+      "id": "globals_without_import",
+      "expected": [],
+      "rationale": "Dynamic lookup alone introduces no import and no supported finding.",
+      "rule_reasons": {
+        "syntax_error": "The fixture is valid Python under AST parse/compile checks.",
+        "unused_import": "Dynamic lookup alone introduces no import and no supported finding. No unused-import positive is assigned under the stated labeling policy.",
+        "todo": "No standalone TODO comment token is present; strings/docstrings do not qualify.",
+        "fixme": "No standalone FIXME comment token is present; strings/docstrings do not qualify.",
+        "bare_except": "No bare handler is present; explicit exception types are negative."
+      }
+    }
+  ],
+  "label_policy": "Supported rule occurrences, not proven runtime defects. Parse-invalid cases have syntax diagnostics and lexical markers only. Intentional exports/annotations and wildcard imports are not labeled unused; dynamic literal lookup is a use; overwritten imports are unused. No branch reachability inference."
+}

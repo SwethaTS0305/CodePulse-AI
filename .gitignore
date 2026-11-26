@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Local scan history and SQLite sidecar files (also protect manual overrides).
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+
+# Python and development files
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary backup files
+*.backup-*
+*.bak
+*~
